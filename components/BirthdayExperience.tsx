@@ -153,6 +153,7 @@ export default function BirthdayExperience({ isAdmin = false }: { isAdmin?: bool
   }, []);
 
   const diff = Math.max(0, target.getTime() - now.getTime());
+  const canEnter = isBirthday || diff === 0;
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff / 3600000) % 24);
   const minutes = Math.floor((diff / 60000) % 60);
@@ -231,7 +232,7 @@ export default function BirthdayExperience({ isAdmin = false }: { isAdmin?: bool
                 transition={{ delay: 0.3 }}
                 className="text-4xl font-semibold tracking-tight sm:text-6xl"
               >
-                {isBirthday ? t("locked_title_birthday", "It's finally time.") : t("locked_title_waiting", "Not quite yet…")}
+                {canEnter ? t("locked_title_birthday", "It's finally time.") : t("locked_title_waiting", "Not quite yet…")}
               </motion.h1>
 
               <motion.p
@@ -240,7 +241,7 @@ export default function BirthdayExperience({ isAdmin = false }: { isAdmin?: bool
                 transition={{ delay: 0.55 }}
                 className="mx-auto mt-5 max-w-md text-sm leading-7 text-white/55"
               >
-                {isBirthday
+                {canEnter
                   ? t("locked_description_birthday", "Someone has been waiting to show you something.")
                   : t("locked_description_waiting", "Come back when the clock reaches September 27. Something made especially for you will be waiting.")}
               </motion.p>
@@ -273,7 +274,7 @@ export default function BirthdayExperience({ isAdmin = false }: { isAdmin?: bool
                 </motion.div>
               )}
 
-              {isBirthday && (
+              {canEnter && (
                 <motion.button
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
