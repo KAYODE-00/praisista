@@ -2,17 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Gallery from "@/components/Gallery";
-import BirthdayChat from "@/components/BirthdayChat";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Cake,
   PartyPopper,
   Sparkles,
-  Volume2,
-  VolumeX,
   ArrowRight,
   LockKeyhole,
-  MessageCircleHeart,
 } from "lucide-react";
 const BIRTHDAY_MONTH = 8; // September (0-indexed)
 const BIRTHDAY_DAY = 27;
@@ -133,7 +129,6 @@ export default function BirthdayExperience({ isAdmin = false }: { isAdmin?: bool
   const [entered, setEntered] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const [showMessage, setShowMessage] = useState(false);
-  const [showChat, setShowChat] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [texts, setTexts] = useState<Record<string, string>>({});
 
@@ -371,22 +366,12 @@ export default function BirthdayExperience({ isAdmin = false }: { isAdmin?: bool
                   </button>
                 )}
                 <button
-                  onClick={() => setShowChat((value) => !value)}
-                  className="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[.04] px-6 py-3 text-sm text-white/70 backdrop-blur transition hover:bg-white/[.08]"
-                >
-                  <MessageCircleHeart size={16} />
-                  {showChat ? "Close birthday chat" : "Enter birthday chat"}
-                </button>
-                <button
                   onClick={() => setSoundOn((v) => !v)}
                   className="text-xs text-white/30 hover:text-white/60"
                 >
                   {soundOn ? "Mute birthday song" : "Turn birthday song on"}
                 </button>
               </motion.div>
-              <AnimatePresence>
-                {showChat && <BirthdayChat onClose={() => setShowChat(false)} />}
-              </AnimatePresence>
               <AnimatePresence>
                 {showMessage && (
                   <motion.div
